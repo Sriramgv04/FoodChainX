@@ -1,0 +1,196 @@
+:root {
+  --fcx-sage-green: #74a16e;
+  --fcx-light-sage: #f0f4ef;
+  --fcx-dark: #1e293b;
+  --fcx-slate: #334155;
+  --fcx-border: #edf2f7;
+}
+
+/* Layout Wrapper */
+.dashboardWrapper {
+  transition: all 0.3s ease;
+  margin-left: 260px;
+  background-color: #f8fafc;
+  min-height: calc(100vh - 70px);
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboardWrapper.expanded {
+  margin-left: 0;
+}
+
+.mainCard {
+  border: none !important;
+  border-radius: 20px !important;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.04);
+  background: #ffffff;
+}
+
+/* PROFESSIONAL HERO SECTION - GRID & DARK SLATE */
+.heroImageContainer {
+  background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
+  position: relative;
+  height: 100%;
+  min-height: 250px;
+  border-radius: 0 20px 20px 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Technical Grid Pattern Overlay */
+.heroImageContainer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: radial-gradient(
+    rgba(255, 255, 255, 0.08) 1px,
+    transparent 1px
+  );
+  background-size: 20px 20px;
+  pointer-events: none;
+}
+
+/* Professional Glassmorphism Scanner Box */
+.qrPlaceholder {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  display: flex;
+  flex-direction: column; /* Stack vertically */
+  align-items: center; /* Center horizontally */
+  justify-content: center; /* Center vertically */
+  gap: 10px;
+  text-align: center;
+  z-index: 2;
+  transition: all 0.3s ease;
+  width: 80%;
+  max-width: 300px;
+}
+
+.qrPlaceholder:hover {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: var(--fcx-sage-green);
+  transform: translateY(-5px);
+}
+
+.scanIcon {
+  font-size: 3.5rem;
+  color: #fff;
+  margin: 0; /* Reset margin */
+  line-height: 1;
+}
+
+.scanText {
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  font-size: 1rem;
+  margin-top: 5px;
+}
+
+/* STEPPER & TIMELINE (Kept from previous but polished) */
+.progressContainer {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  position: relative;
+  padding: 0 10px;
+  width: 100%;
+}
+
+.progressLine {
+  position: absolute;
+  top: 22px;
+  left: 60px;
+  right: 60px;
+  height: 2px;
+  border-top: 2px dashed #e2e8f0;
+  z-index: 1;
+}
+
+.stageWrapper {
+  z-index: 2;
+  text-align: center;
+  width: 120px;
+}
+
+.stageCircle {
+  width: 45px;
+  height: 45px;
+  background: white;
+  border: 2px solid #e2e8f0;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 8px;
+  color: #a0aec0;
+}
+
+.activeStage {
+  background: var(--fcx-sage-green);
+  border-color: var(--fcx-sage-green);
+  color: white;
+  box-shadow:
+    0 0 0 5px white,
+    0 0 0 8px var(--fcx-light-sage);
+}
+
+.completedStage {
+  background: var(--fcx-light-sage);
+  border-color: var(--fcx-sage-green);
+  color: var(--fcx-sage-green);
+}
+
+.customInput {
+  border-radius: 12px !important;
+  border: 1px solid var(--fcx-border) !important;
+  padding: 12px 15px !important;
+}
+
+.primaryBtn {
+  background-color: var(--fcx-sage-green);
+  color: white;
+  border: none;
+  padding: 0 30px;
+  border-radius: 12px;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+
+.primaryBtn:hover {
+  opacity: 0.9;
+}
+
+.closeScannerBtn {
+  position: absolute;
+  top: 15px;
+  right: 15px;
+  width: 32px;
+  height: 32px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 50%;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 100; /* Ensure it stays above the video feed */
+  transition: all 0.2s ease;
+}
+
+.closeScannerBtn:hover {
+  background: #e74c3c; /* Turns soft red on hover */
+  border-color: #e74c3c;
+  transform: rotate(90deg);
+}

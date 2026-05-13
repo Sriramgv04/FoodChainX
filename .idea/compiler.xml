@@ -7,20 +7,18 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="reporting-notification-service" />
         <module name="eureka-server" />
-        <module name="logistics" />
       </profile>
-      <profile name="Annotation profile for Farm" enabled="true">
+      <profile name="Annotation profile for api-gateway" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
         <processorPath useClasspath="false">
-          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.42/lombok-1.18.42.jar" />
+          <entry name="$MAVEN_REPOSITORY$/org/projectlombok/lombok/1.18.38/lombok-1.18.38.jar" />
         </processorPath>
-        <module name="Farm" />
+        <module name="api-gateway" />
       </profile>
-      <profile name="Annotation profile for iam-service" enabled="true">
+      <profile name="Annotation profile for logistics-service" enabled="true">
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
@@ -29,14 +27,18 @@
         </processorPath>
         <module name="iam-service" />
         <module name="foodchainx" />
-        <module name="inventory-sale" />
         <module name="regulatory-transparency-service" />
+        <module name="Farm" />
+        <module name="logistics" />
+        <module name="reporting-notification-service" />
+        <module name="inventory-sale" />
       </profile>
     </annotationProcessing>
   </component>
   <component name="JavacSettings">
     <option name="ADDITIONAL_OPTIONS_OVERRIDE">
       <module name="Farm" options="-parameters" />
+      <module name="api-gateway" options="-parameters" />
       <module name="eureka-server" options="-parameters" />
       <module name="foodchainx" options="-parameters -parameters" />
       <module name="iam-service" options="-parameters" />

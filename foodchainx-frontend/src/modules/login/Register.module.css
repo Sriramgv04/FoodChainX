@@ -1,0 +1,99 @@
+.pageWrapper {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at 50% 0%, #f0f7f0 0%, #ffffff 100%);
+  padding: 20px; /* Reduced padding */
+}
+
+.registerCard {
+  background: white;
+  width: 100%;
+  max-width: 650px; /* Widened slightly to accommodate two columns */
+  padding: 30px; /* Reduced padding from 45px */
+  border-radius: 24px;
+  border: 1px solid rgba(114, 155, 111, 0.15);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 20px; /* Reduced margin */
+}
+
+.iconCircle {
+  background-color: #f0f7f0;
+  width: 45px; /* Smaller icon */
+  height: 45px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 10px;
+  color: #729b6f;
+  font-size: 1.2rem;
+}
+
+.title {
+  font-weight: 800;
+  font-size: 1.5rem; /* Smaller title */
+  color: #1a202c;
+  margin-bottom: 2px;
+}
+
+/* 2-COLUMN GRID FOR COMPACTNESS */
+.formGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px; /* Space between columns */
+}
+
+/* Make password span full width for emphasis */
+.fullWidth {
+  grid-column: span 2;
+}
+
+.roleSelect {
+  border-radius: 10px;
+  border: 2px solid #edf2f7;
+  padding: 10px;
+  font-size: 0.9rem;
+  width: 100%;
+  transition: all 0.3s ease;
+}
+
+.roleSelect:focus {
+  border-color: #729b6f;
+  box-shadow: 0 0 0 3px rgba(114, 155, 111, 0.1);
+  outline: none;
+}
+/* Updated Footer Section */
+.registerFooter {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(132, 177, 121, 0.1); /* Subtle sage divider */
+  font-size: 0.85rem;
+}
+
+.loginLink {
+  color: var(--fcx-sage-green);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.loginLink:hover {
+  color: #5d815a; /* Slightly darker sage for hover state */
+  text-decoration: underline;
+}
+
+@media (max-width: 600px) {
+  .formGrid {
+    grid-template-columns: 1fr; /* Stack on mobile */
+  }
+  .fullWidth {
+    grid-column: span 1;
+  }
+}

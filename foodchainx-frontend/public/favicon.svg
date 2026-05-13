@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Sage green rounded background -->
+  <rect width="100" height="100" rx="22" fill="#729b6f"/>
+  <!-- Shield body -->
+  <path d="M50 18 L73 28 L73 52 C73 66 63 75 50 81 C37 75 27 66 27 52 L27 28 Z" fill="white"/>
+  <!-- Checkmark inside shield -->
+  <polyline points="38,52 47,62 64,41" fill="none" stroke="#729b6f" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

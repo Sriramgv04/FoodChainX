@@ -1,0 +1,80 @@
+.footer {
+  background-color: #ffffff;
+  border-top: 1px solid var(--fcx-border-light);
+  padding: 80px 0 30px;
+  color: var(--fcx-text-main);
+}
+
+.brandText {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.5px;
+}
+
+.description {
+  color: var(--fcx-text-light);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.title {
+  font-weight: 700;
+  font-size: 1rem;
+  margin-bottom: 20px;
+  color: #2d3748;
+}
+
+.list {
+  list-style: none;
+  padding: 0;
+}
+
+.list li {
+  margin-bottom: 12px;
+}
+
+.list a {
+  text-decoration: none;
+  color: var(--fcx-text-light);
+  font-size: 0.9rem;
+  transition: color 0.2s ease;
+}
+
+.list a:hover {
+  color: var(--fcx-sage-green);
+}
+
+.contactItem {
+  font-size: 0.9rem;
+  color: var(--fcx-text-light);
+}
+
+.socialIcon {
+  font-size: 1.2rem;
+  color: #cbd5e0;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.socialIcon:hover {
+  color: var(--fcx-sage-green);
+}
+
+.divider {
+  margin: 40px 0 20px;
+  border-color: var(--fcx-border-light);
+  opacity: 0.6;
+}
+
+.bottomBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.85rem;
+  color: var(--fcx-text-light);
+}
+
+.bottomBar a {
+  text-decoration: none;
+  color: inherit;
+}

@@ -1,0 +1,53 @@
+.dropdownMenu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 320px;
+  background: white;
+  border-radius: 16px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+  border: 1px solid rgba(114, 155, 111, 0.1);
+  overflow: hidden;
+  z-index: 1000;
+}
+
+.header {
+  padding: 15px;
+  border-bottom: 1px solid #f0f0f0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.header h6 { margin: 0; font-weight: 700; }
+.header button { background: none; border: none; color: #729b6f; font-size: 0.8rem; font-weight: 600; }
+
+.list { max-height: 400px; overflow-y: auto; }
+
+.item {
+  padding: 12px 15px;
+  display: flex;
+  gap: 12px;
+  cursor: pointer;
+  border-bottom: 1px solid #f9f9f9;
+  transition: background 0.2s;
+}
+
+.item:hover { background: #f8faf8; }
+.unread { background: rgba(114, 155, 111, 0.03); }
+
+.typeBadge { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; }
+.success { background: #729b6f; }
+.info { background: #0dcaf0; }
+.warning { background: #ffc107; }
+
+.content strong { display: block; font-size: 0.9rem; color: #2d3748; }
+.content p { font-size: 0.8rem; color: #718096; margin: 2px 0; }
+.content span { font-size: 0.7rem; color: #a0aec0; }
+
+.empty { padding: 30px; text-align: center; color: #cbd5e0; font-size: 0.9rem; }
+
+/* Add this to your existing NotificationDropdown.module.css */
+.error { 
+  background: #e53e3e; /* Matches your UI red */
+}

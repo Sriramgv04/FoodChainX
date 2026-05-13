@@ -1,0 +1,47 @@
+/* FOODCHAINX - GLOBAL DESIGN TOKENS
+  This file contains shared brand colors and typography.
+  Component-specific layouts belong in .module.css files.
+*/
+
+:root {
+  /* --- Brand Colors --- */
+  --fcx-sage-green: #84b179;
+  --fcx-sage-light: rgba(132, 177, 121, 0.15);
+  --fcx-dark-slate: #263238;
+  
+  /* --- Status Colors --- */
+  --fcx-status-red: #dc3545;
+  --fcx-status-yellow: #ffc107;
+  --fcx-status-blue: #0dcaf0;
+  
+  /* --- UI Backgrounds --- */
+  --fcx-bg-light: #f8f9fa;
+  --fcx-border-color: #e9ecef;
+  --fcx-text-main: #263238;
+  --fcx-text-muted: #78909c;
+
+  /* --- Typography --- */
+  --fcx-font-main: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Base Body Reset */
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--fcx-font-main);
+  background-color: var(--fcx-bg-light);
+  color: var(--fcx-text-main);
+}
+
+/* Global Utility Classes (Use sparingly) */
+.bg-sage-badge {
+  background-color: var(--fcx-sage-green) !important;
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.z-index-top {
+  z-index: 1100 !important;
+}

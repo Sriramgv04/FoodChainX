@@ -1,0 +1,76 @@
+server:
+  port: 8090
+
+security:
+  jwt:
+    secret: "wR9!zP2@mN5$vK8&xB1*qL4@jH7^sD0%"
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: false
+          lower-case-service-id: true
+      routes:
+        - id: iam-service
+          uri: lb://IAM-SERVICE
+          predicates:
+            - Path=/api/auth/**,/api/internal/users/**,/api/admin/users/**,/api/admin/audit-logs/**
+          filters:
+            - StripPrefix=0
+
+        - id: consumer-portal-service
+          uri: lb://CONSUMER-PORTAL-SERVICE
+          predicates:
+            - Path=/api/consumer/**,/api/compliance/**
+          filters:
+            - StripPrefix=0
+
+        - id: inventory-service
+          uri: lb://INVENTORY-SALE-SERVICE
+          predicates:
+            - Path=/api/inventory/**,/api/sale/**
+          filters:
+            - StripPrefix=0
+
+        - id: logistics-service
+          uri: lb://LOGISTICS-SERVICE
+          predicates:
+            - Path=/api/logistics/**
+          filters:
+            - StripPrefix=0
+
+        - id: farm-service
+          uri: lb://FARM-PRODUCTION-SERVICE
+          predicates:
+            - Path=/api/farm/**
+          filters:
+            - StripPrefix=0
+
+        - id: reporting-service
+          uri: lb://REPORTING-NOTIFICATION-SERVICE
+          predicates:
+            - Path=/api/reports/**,/api/notifications/**,/api/admin/reports,/api/admin/health
+          filters:
+            - StripPrefix=0
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: gateway,health,info
+  endpoint:
+    gateway:
+      access: "unrestricted"
+
+logging:
+  level:
+    "[org.springframework.cloud.gateway]": TRACE

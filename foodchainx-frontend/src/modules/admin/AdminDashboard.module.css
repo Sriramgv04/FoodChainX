@@ -1,0 +1,253 @@
+\.dashboardWrapper {
+  padding: 1rem;
+  background: linear-gradient(135deg, #f8faf8 0%, #f0f4ed 100%);
+  min-height: calc(100vh - 65px);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboardWrapper > :first-child {
+  flex: 1;
+}
+
+.sectionCard {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid rgba(114, 155, 111, 0.15);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease;
+}
+
+.sectionCard:hover {
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.06);
+}
+
+.sectionTitle {
+  font-weight: 800;
+  color: #1a202c;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+}
+
+.timestamp {
+  font-family: 'Monaco', 'Consolas', monospace;
+  font-size: 0.85rem;
+  color: #718096;
+}
+
+/* --- NEW: Overview Grid Metrics --- */
+.overviewGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.metricBox {
+  background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+  border: 1px solid rgba(114, 155, 111, 0.1);
+  border-radius: 12px;
+  padding: 1.5rem;
+  transition: all 0.3s ease;
+}
+
+.metricBox:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 24px rgba(114, 155, 111, 0.1);
+}
+
+.metricLabel {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #718096;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.metricValue {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #2d3748;
+  margin-bottom: 0.75rem;
+}
+
+.progressBar {
+  height: 6px;
+  background-color: #e2e8f0;
+  border-radius: 3px;
+  overflow: hidden;
+  transition: width 0.5s ease;
+}
+
+.progressBar.success {
+  background: linear-gradient(90deg, #48bb78 0%, #38a169 100%);
+}
+
+.progressBar.warning {
+  background: linear-gradient(90deg, #f6ad55 0%, #ed8936 100%);
+}
+
+.progressBar.danger {
+  background: linear-gradient(90deg, #f56565 0%, #e53e3e 100%);
+}
+
+/* --- NEW: Filter Bar --- */
+.filterBar {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: #f7fafc;
+  border-radius: 10px;
+  flex-wrap: wrap;
+}
+
+.searchInput {
+  display: flex;
+  align-items: center;
+  background: white;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  padding: 0.5rem 0.75rem;
+  flex: 1;
+  min-width: 250px;
+  transition: all 0.2s ease;
+}
+
+.searchInput:focus-within {
+  border-color: #729b6f;
+  box-shadow: 0 0 0 3px rgba(114, 155, 111, 0.1);
+}
+
+.searchInput i {
+  color: #a0aec0;
+  margin-right: 0.5rem;
+}
+
+.input {
+  border: none;
+  outline: none;
+  font-size: 0.95rem;
+  width: 100%;
+  background: transparent;
+  color: #2d3748;
+}
+
+.input::placeholder {
+  color: #cbd5e0;
+}
+
+.filterSelect {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #cbd5e0;
+  border-radius: 8px;
+  background: white;
+  color: #2d3748;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.filterSelect:hover {
+  border-color: #729b6f;
+}
+
+.filterSelect:focus {
+  outline: none;
+  border-color: #729b6f;
+  box-shadow: 0 0 0 3px rgba(114, 155, 111, 0.1);
+}
+
+.resultCount {
+  color: #718096;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0 0.75rem;
+}
+
+/* Global Tab styling to match Sage Green brand */
+:global(.custom-tabs .nav-link) {
+  color: #4a5568;
+  font-weight: 600;
+  border: none;
+  padding: 12px 20px;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+:global(.custom-tabs .nav-link:hover) {
+  color: #729b6f;
+}
+
+:global(.custom-tabs .nav-link.active) {
+  color: #729b6f !important;
+  border-bottom: 3px solid #729b6f !important;
+  background: none !important;
+}
+
+.glassCard {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+}
+
+.glassCard:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.5);
+  box-shadow: 0 8px 32px rgba(114, 155, 111, 0.1);
+}
+
+.statusHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.pulse {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  position: relative;
+}
+
+.up { background-color: #48bb78; }
+.down { background-color: #f56565; }
+
+.up::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: #48bb78;
+  animation: pulseLoop 2s infinite;
+}
+
+@keyframes pulseLoop {
+  0% { transform: scale(1); opacity: 0.8; }
+  100% { transform: scale(3); opacity: 0; }
+}
+
+.serviceTitle {
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: #2d3748;
+}
+
+.expanded {
+  width: 100%;
+}

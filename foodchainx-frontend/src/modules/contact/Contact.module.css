@@ -1,0 +1,58 @@
+.pageWrapper {
+  /* Removed padding here to prevent conflicts with Navbar sticky positioning */
+  background: radial-gradient(circle at 100% 0%, #f0f7f0 0%, #ffffff 80%);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contactLayout {
+  max-width: 1000px;
+  margin: 0 auto;
+  display: flex;
+  gap: 60px;
+  align-items: center;
+  /* Added vertical padding here instead of in the pageWrapper */
+  padding: 80px 20px;
+  flex: 1;
+}
+
+.infoColumn {
+  flex: 1;
+}
+
+.formColumn {
+  flex: 1;
+  background: white;
+  padding: 40px;
+  border-radius: 24px;
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.1);
+  border: 1px solid rgba(114, 155, 111, 0.1);
+}
+
+.contactItem {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-bottom: 25px;
+  color: #4a5568;
+}
+
+.iconBox {
+  width: 48px;
+  height: 48px;
+  background: #f0f7f0;
+  color: var(--fcx-sage-green);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+}
+
+@media (max-width: 768px) {
+  .contactLayout { 
+    flex-direction: column; 
+    padding-top: 40px;
+  }
+}

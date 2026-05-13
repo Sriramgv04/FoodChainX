@@ -1,0 +1,113 @@
+.navbar {
+  background-color: white !important;
+  border-bottom: 1px solid #e2e8f0;
+  padding: 0.5rem 1rem !important;
+}
+
+.brandText {
+  font-weight: 800;
+  color: #263238 !important;
+  font-size: 1.25rem;
+}
+
+.navLink {
+  font-weight: 600;
+  color: #455a64 !important;
+  margin: 0 10px;
+  transition: color 0.2s;
+}
+
+.navLink:hover {
+  color: var(--fcx-sage-green) !important;
+}
+
+.userProfile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-left: 15px;
+  background: #f8fafc;
+  padding: 5px 15px;
+  border-radius: 50px;
+}
+
+.userAvatar {
+  width: 32px;
+  height: 32px;
+  background-color: var(--fcx-sage-green);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+}
+
+.userName {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #263238;
+}
+
+/* Mobile Adjustments */
+@media (max-width: 992px) {
+  .userProfile {
+    margin-top: 15px;
+    justify-content: center;
+  }
+}
+/* --- NOTIFICATION STYLES --- */
+
+.notifWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.iconBtn {
+  background: none;
+  border: none;
+  font-size: 1.3rem;
+  color: #546e7a;
+  padding: 6px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s;
+  position: relative;
+}
+
+.iconBtn:hover {
+  background-color: rgba(132, 177, 121, 0.1);
+  color: #729b6f;
+}
+
+.badge {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  background-color: #e53e3e;
+  color: white;
+  font-size: 0.6rem;
+  font-weight: 800;
+  min-width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid white;
+}
+
+/* Overlay for closing dropdowns */
+.overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 998;
+  background: transparent;
+}

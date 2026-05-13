@@ -1,0 +1,67 @@
+.pageWrapper {
+  background: #f8faf9;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.mainContent { flex: 1; }
+
+.launchBtn {
+  background-color: #263238 !important;
+  padding: 14px 45px !important;
+  font-weight: 700 !important;
+  border-radius: 16px !important;
+  box-shadow: 0 10px 15px -3px rgba(38, 50, 56, 0.2);
+}
+
+/* Add/Update these in UserHome.module.css */
+.contentCard {
+  background: white;
+  border-radius: 24px;
+  padding: 30px;
+  border: 1px solid rgba(114, 155, 111, 0.1);
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.03);
+  transition: all 0.3s ease; /* Smooth transition */
+}
+
+.contentCard:hover {
+  transform: translateY(-5px);
+  border-color: var(--fcx-sage-green);
+  box-shadow: 0 12px 20px rgba(0,0,0,0.06); /* Glow effect on hover */
+}
+
+.activityItem {
+  padding: 16px 0;
+  border-bottom: 1px solid #f1f5f9;
+}
+
+
+/* Add these to your UserHome.module.css */
+.heroContent {
+  /* Subtle gradient overlay to make it feel less flat */
+  background: radial-gradient(circle at 100% 100%, rgba(114, 155, 111, 0.05) 0%, transparent 50%);
+}
+
+.welcomeCard {
+  background: white;
+  padding: 60px;
+  border-radius: 32px;
+  /* Thicker, more vibrant border on hover */
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+
+.welcomeCard:hover {
+  border-color: var(--fcx-sage-green);
+  box-shadow: 0 30px 60px -12px rgba(114, 155, 111, 0.15);
+}
+
+.roleBadge {
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.8rem;
+  letter-spacing: 0.5px;
+}

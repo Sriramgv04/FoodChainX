@@ -1,0 +1,453 @@
+/* =============================================
+   REGULATOR DASHBOARD - MATCHING DISTRIBUTOR PATTERN
+   ============================================= */
+
+.dashboardWrapper {
+  margin-left: 260px;
+  padding: 1rem;
+  background-color: #f8faf8;
+  min-height: calc(100vh - 65px);
+  transition: all 0.3s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.dashboardWrapper > :first-child {
+  flex: 1;
+}
+
+.expanded {
+  margin-left: 0;
+}
+
+/* =============================================
+   SECTION CARDS
+   ============================================= */
+.sectionCard {
+  background: white;
+  border-radius: 16px;
+  border: 1px solid rgba(114, 155, 111, 0.15);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+}
+
+.sectionTitle {
+  font-weight: 800;
+  color: #1a202c;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.1rem;
+}
+
+/* =============================================
+   QUICK ACTION CARDS
+   ============================================= */
+.actionCard {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(114, 155, 111, 0.15);
+  border-radius: 16px;
+  padding: 1.5rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: center;
+}
+
+.actionCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 25px rgba(114, 155, 111, 0.15);
+  border-color: rgba(114, 155, 111, 0.3);
+}
+
+.actionIcon {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(114, 155, 111, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 0.75rem;
+  font-size: 1.3rem;
+  color: #729b6f;
+}
+
+/* =============================================
+   STATUS PILL
+   ============================================= */
+.statusPill {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+/* =============================================
+   NOTIFICATIONS
+   ============================================= */
+.notifList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.notifItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f7fafc;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: background 0.2s ease;
+}
+
+.notifItem:hover {
+  background: #edf2f7;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.dotPending {
+  background: #f6ad55;
+  box-shadow: 0 0 0 3px rgba(246, 173, 85, 0.2);
+}
+
+.dotSuccess {
+  background: #48bb78;
+  box-shadow: 0 0 0 3px rgba(72, 187, 120, 0.2);
+}
+
+.dotError {
+  background: #f56565;
+  box-shadow: 0 0 0 3px rgba(245, 101, 101, 0.2);
+}
+
+.dotInfo {
+  background: #63b3ed;
+  box-shadow: 0 0 0 3px rgba(99, 179, 237, 0.2);
+}
+
+.notifMessage {
+  font-size: 0.9rem;
+  color: #2d3748;
+  font-weight: 500;
+}
+
+/* =============================================
+   FARM APPROVALS TABLE
+   ============================================= */
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.approvalTable {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 0.9rem;
+}
+
+.approvalTable thead tr {
+  background: #f7fafc;
+}
+
+.approvalTable th {
+  padding: 10px 12px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #718096;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.approvalTable td {
+  padding: 12px 12px;
+  border-bottom: 1px solid #f0f4f8;
+  vertical-align: middle;
+}
+
+.approvalTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.approvalTable tbody tr:hover td {
+  background: rgba(132, 177, 121, 0.03);
+}
+
+.farmCell {
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.locationCell {
+  color: #718096;
+  font-size: 0.88rem;
+}
+
+.actionBtns {
+  display: flex;
+  gap: 8px;
+  justify-content: flex-end;
+}
+
+.btnApproveText {
+  background: none;
+  border: none;
+  color: #38a169;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.btnApproveText:hover {
+  background: rgba(56, 161, 105, 0.1);
+}
+
+.btnRejectText {
+  background: none;
+  border: none;
+  color: #e53e3e;
+  font-weight: 700;
+  font-size: 0.88rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s ease;
+}
+
+.btnRejectText:hover {
+  background: rgba(229, 62, 62, 0.1);
+}
+
+/* =============================================
+   STATUS CHIPS
+   ============================================= */
+.statusChip {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.chipApproved {
+  background: rgba(72, 187, 120, 0.15);
+  color: #276749;
+}
+
+.chipRejected {
+  background: rgba(245, 101, 101, 0.12);
+  color: #c53030;
+}
+
+.chipReview {
+  background: rgba(246, 173, 85, 0.15);
+  color: #975a16;
+}
+
+/* =============================================
+   CROP QUALITY REVIEW
+   ============================================= */
+.qualityList {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.qualityRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  background: #f7fafc;
+  border-radius: 10px;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  flex-wrap: wrap;
+}
+
+.qualityInfo {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.farmLabel {
+  font-size: 0.82rem;
+  color: #a0aec0;
+  font-weight: 600;
+}
+
+.farmName {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #2d3748;
+}
+
+.qualityActions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.qualityBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.qualityExcellent {
+  background: rgba(72, 187, 120, 0.15);
+  color: #276749;
+}
+
+.qualityGood {
+  background: rgba(99, 179, 237, 0.15);
+  color: #2b6cb0;
+}
+
+.qualityPoor {
+  background: rgba(245, 101, 101, 0.12);
+  color: #c53030;
+}
+
+.btnApprove {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #38a169;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btnApprove:hover {
+  background: #2f855a;
+}
+
+.btnReview {
+  padding: 6px 14px;
+  border-radius: 8px;
+  border: none;
+  background: #ed8936;
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.btnReview:hover {
+  background: #c05621;
+}
+
+/* =============================================
+   REPORTS LIST
+   ============================================= */
+.reportList {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reportItem {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: #f7fafc;
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  transition: background 0.2s ease;
+}
+
+.reportItem:hover {
+  background: #edf2f7;
+}
+
+.reportLeft {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.reportIconWrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 8px;
+  background: rgba(132, 177, 121, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #4a7c47;
+  font-size: 1rem;
+}
+
+.reportName {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #2d3748;
+}
+
+.viewBtn {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: none;
+  border: none;
+  color: #84b179;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 4px 8px;
+  border-radius: 6px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.viewBtn:hover {
+  background: rgba(132, 177, 121, 0.1);
+  color: #4a7c47;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 768px) {
+  .dashboardWrapper {
+    margin-left: 0;
+  }
+
+  .qualityRow {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

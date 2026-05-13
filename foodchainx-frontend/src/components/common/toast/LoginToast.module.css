@@ -1,0 +1,58 @@
+.toastContainer {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    width: 320px;
+    /* Glassmorphism Effect */
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(12px) saturate(180%);
+    border: 1px solid rgba(114, 155, 111, 0.3);
+    border-radius: 16px;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    z-index: 3000; /* Ensuring it stays above the login card */
+    overflow: hidden;
+    animation: slideIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.iconSection {
+    color: #729b6f; /* Matching your FoodChainX sage green */
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.contentSection {
+    flex: 1;
+}
+
+.progressBar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    width: 100%;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.progressFill {
+    height: 100%;
+    background: #729b6f;
+    /* Smooth linear transition for the manual state update in the component */
+    transition: width 0.015s linear; 
+}
+
+@keyframes slideIn {
+    from {
+        transform: translateX(120%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}

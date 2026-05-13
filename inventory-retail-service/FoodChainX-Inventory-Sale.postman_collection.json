@@ -1,0 +1,780 @@
+{
+	"info": {
+		"_postman_id": "fc1a2b3c-4d5e-6f7a-8b9c-0d1e2f3a4b5c",
+		"name": "FoodChainX - Inventory & Sale Service",
+		"description": "Complete API test suite for the inventory-retail-service (port 8084).\n\nRun requests in order:\n1. Register a retailer user\n2. Login to get JWT token (auto-captured)\n3-6. Inventory CRUD\n7-8. Sale + stock verification\n9-10. Error cases\n\nPre-requisites:\n- MySQL running with database 'foodchainx'\n- eureka-server on port 8761\n- iam-service on port 8081\n- inventory-retail-service on port 8084",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{TOKEN}}",
+				"type": "string"
+			}
+		]
+	},
+	"variable": [
+		{
+			"key": "TOKEN",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "REGULATOR_TOKEN",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "inventoryId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "saleId",
+			"value": "",
+			"type": "string"
+		},
+		{
+			"key": "auditId",
+			"value": "",
+			"type": "string"
+		}
+	],
+	"item": [
+		{
+			"name": "1. IAM - Dependencies",
+			"item": [
+				{
+					"name": "1. Register Retailer",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Retailer One\",\n    \"role\": \"RETAILER\",\n    \"email\": \"retailer@foodchainx.com\",\n    \"phone\": \"9876543210\",\n    \"password\": \"Retail@123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/auth/register",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "auth", "register"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "2. Login (captures TOKEN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"TOKEN\", jsonData.accessToken);",
+									"    console.log(\"TOKEN captured: \" + jsonData.accessToken.substring(0, 30) + \"...\");",
+									"    pm.test(\"Login successful - token captured\", function () {",
+									"        pm.expect(jsonData.accessToken).to.not.be.empty;",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"retailer@foodchainx.com\",\n    \"password\": \"Retail@123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/auth/login",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "auth", "login"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "2. Inventory APIs",
+			"item": [
+				{
+					"name": "3. Create Inventory (qty 50)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"inventoryId\", jsonData.inventoryId);",
+									"    console.log(\"inventoryId captured: \" + jsonData.inventoryId);",
+									"    pm.test(\"Inventory created with status AVAILABLE\", function () {",
+									"        pm.expect(jsonData.status).to.eql(\"AVAILABLE\");",
+									"        pm.expect(jsonData.quantity).to.eql(50);",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"batchId\": \"11111111-1111-1111-1111-111111111111\",\n    \"retailerId\": \"22222222-2222-2222-2222-222222222222\",\n    \"quantity\": 50\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8084/api/inventory",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "inventory"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "4. Get All Inventory",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Response is a non-empty array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array').that.is.not.empty;",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/inventory",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "inventory"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "5. Get Inventory by ID",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Correct inventory returned\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.inventoryId).to.eql(pm.collectionVariables.get(\"inventoryId\"));",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/inventory/{{inventoryId}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "inventory", "{{inventoryId}}"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "6. Get Inventory by Retailer",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Response is an array\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array');",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/inventory/retailer/22222222-2222-2222-2222-222222222222",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "inventory", "retailer", "22222222-2222-2222-2222-222222222222"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "3. Sale API",
+			"item": [
+				{
+					"name": "7. Create Sale (qty 5)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"saleId\", jsonData.saleId);",
+									"    console.log(\"saleId captured: \" + jsonData.saleId);",
+									"    pm.test(\"Sale created successfully\", function () {",
+									"        pm.expect(jsonData.quantity).to.eql(5);",
+									"        pm.expect(jsonData.price).to.eql(25.5);",
+									"    });",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"inventoryId\": \"{{inventoryId}}\",\n    \"consumerId\": \"33333333-3333-3333-3333-333333333333\",\n    \"quantity\": 5,\n    \"price\": 25.50\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8084/api/sale",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "sale"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "8. Verify Stock Reduced (50 → 45)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Quantity reduced from 50 to 45\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.quantity).to.eql(45);",
+									"});",
+									"pm.test(\"Status is still AVAILABLE\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"AVAILABLE\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/inventory/{{inventoryId}}",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "inventory", "{{inventoryId}}"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "4. Error Cases",
+			"item": [
+				{
+					"name": "9. Sale — Insufficient Stock (400)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 400\", function () {",
+									"    pm.response.to.have.status(400);",
+									"});",
+									"pm.test(\"Error message is 'Not enough stock'\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.eql(\"Not enough stock\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"inventoryId\": \"{{inventoryId}}\",\n    \"consumerId\": \"33333333-3333-3333-3333-333333333333\",\n    \"quantity\": 9999,\n    \"price\": 10.00\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8084/api/sale",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "sale"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "10. Inventory — Not Found (404)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 404\", function () {",
+									"    pm.response.to.have.status(404);",
+									"});",
+									"pm.test(\"Error message is 'Inventory not found'\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.message).to.eql(\"Inventory not found\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8084/api/inventory/ffffffff-ffff-ffff-ffff-ffffffffffff",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "inventory", "ffffffff-ffff-ffff-ffff-ffffffffffff"]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "5. Integration — TraceRecord",
+			"item": [
+				{
+					"name": "11. Register Regulator",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"Regulator One\",\n    \"role\": \"REGULATOR\",\n    \"email\": \"regulator@foodchainx.com\",\n    \"phone\": \"1234567890\",\n    \"password\": \"Reg@123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/auth/register",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "auth", "register"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "12. Login as Regulator (captures REGULATOR_TOKEN)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"REGULATOR_TOKEN\", jsonData.accessToken);",
+									"    console.log(\"REGULATOR_TOKEN captured\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\": \"regulator@foodchainx.com\",\n    \"password\": \"Reg@123\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8081/api/auth/login",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8081",
+							"path": ["api", "auth", "login"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "13a. Create Audit (captures auditId)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 201) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"auditId\", jsonData.auditId);",
+									"    console.log(\"auditId captured: \" + jsonData.auditId);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-User-Email",
+								"value": "regulator@foodchainx.com"
+							},
+							{
+								"key": "X-User-Roles",
+								"value": "ROLE_REGULATOR"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"regulatorId\": \"44444444-4444-4444-4444-444444444444\",\n    \"scope\": \"Batch Retail Compliance Check\",\n    \"findings\": \"Pending inspection\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8085/api/compliance/audits",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8085",
+							"path": ["api", "compliance", "audits"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "13b. Finalize Audit → seeds TraceRecord",
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							},
+							{
+								"key": "X-User-Email",
+								"value": "regulator@foodchainx.com"
+							},
+							{
+								"key": "X-User-Roles",
+								"value": "ROLE_REGULATOR"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"entityId\": \"11111111-1111-1111-1111-111111111111\",\n    \"type\": \"FARMER\",\n    \"result\": \"PASSED\",\n    \"notes\": \"Batch quality certified - ready for supply chain\"\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8085/api/compliance/audits/{{auditId}}/finalize",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8085",
+							"path": ["api", "compliance", "audits", "{{auditId}}", "finalize"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "14. Check Trace BEFORE Sale (no auth needed)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Trace exists for batch\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.batchId).to.eql(\"11111111-1111-1111-1111-111111111111\");",
+									"    console.log(\"BEFORE sale - trace status: \" + jsonData.status);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8085/api/consumer/trace/11111111-1111-1111-1111-111111111111",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8085",
+							"path": ["api", "consumer", "trace", "11111111-1111-1111-1111-111111111111"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "15. Create Inventory for Batch (Retailer token)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"inventoryId\", jsonData.inventoryId);",
+									"    console.log(\"inventoryId captured: \" + jsonData.inventoryId);",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"batchId\": \"11111111-1111-1111-1111-111111111111\",\n    \"retailerId\": \"22222222-2222-2222-2222-222222222222\",\n    \"quantity\": 50\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8084/api/inventory",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "inventory"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "16. Create Sale → triggers SOLD trace update",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Sale created successfully\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"if (pm.response.code === 200) {",
+									"    var jsonData = pm.response.json();",
+									"    pm.collectionVariables.set(\"saleId\", jsonData.saleId);",
+									"    console.log(\"Sale created! Now check trace status...\");",
+									"}"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"inventoryId\": \"{{inventoryId}}\",\n    \"consumerId\": \"33333333-3333-3333-3333-333333333333\",\n    \"quantity\": 5,\n    \"price\": 25.50\n}"
+						},
+						"url": {
+							"raw": "http://localhost:8084/api/sale",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8084",
+							"path": ["api", "sale"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "17. ✅ Verify Trace Status = SOLD (no auth needed)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"Trace status is now SOLD\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData.status).to.eql(\"SOLD\");",
+									"    console.log(\"AFTER sale - trace status: \" + jsonData.status + \" ✅\");",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8085/api/consumer/trace/11111111-1111-1111-1111-111111111111",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8085",
+							"path": ["api", "consumer", "trace", "11111111-1111-1111-1111-111111111111"]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "18. ✅ Verify Full Trace History (no auth needed)",
+					"event": [
+						{
+							"listen": "test",
+							"script": {
+								"exec": [
+									"pm.test(\"Status code is 200\", function () {",
+									"    pm.response.to.have.status(200);",
+									"});",
+									"pm.test(\"History contains SOLD entry\", function () {",
+									"    var jsonData = pm.response.json();",
+									"    pm.expect(jsonData).to.be.an('array').that.is.not.empty;",
+									"    var soldEntry = jsonData.find(e => e.status === 'SOLD');",
+									"    pm.expect(soldEntry).to.not.be.undefined;",
+									"    console.log(\"Trace history entries: \" + jsonData.length);",
+									"});"
+								],
+								"type": "text/javascript"
+							}
+						}
+					],
+					"request": {
+						"auth": {
+							"type": "noauth"
+						},
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "http://localhost:8085/api/consumer/history/11111111-1111-1111-1111-111111111111",
+							"protocol": "http",
+							"host": ["localhost"],
+							"port": "8085",
+							"path": ["api", "consumer", "history", "11111111-1111-1111-1111-111111111111"]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	]
+}

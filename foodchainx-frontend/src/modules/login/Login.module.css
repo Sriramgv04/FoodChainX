@@ -1,0 +1,80 @@
+.pageWrapper {
+  /* Matching your landing page aesthetic */
+  background: radial-gradient(circle at 50% 0%, #f0f7f0 0%, #ffffff 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loginCard {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(255, 255, 255, 0.8) !important;
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(114, 155, 111, 0.2) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05) !important;
+  padding: 2.5rem !important;
+}
+
+.brandIcon {
+  width: 50px;
+  height: 50px;
+  background-color: var(--fcx-sage-green);
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.5rem;
+  font-size: 1.5rem;
+  color: white;
+  box-shadow: 0 8px 15px rgba(132, 177, 121, 0.3);
+}
+
+.title {
+  font-weight: 800;
+  color: #1a202c;
+  letter-spacing: -1px;
+  margin-bottom: 0.5rem;
+}
+
+.subtitle {
+  color: #64748b;
+  font-size: 0.95rem;
+  margin-bottom: 2rem;
+}
+
+/* Overriding Bootstrap focus specifically for this card */
+.loginCard :global(.form-control) {
+  border-radius: 10px;
+  padding: 12px;
+  border: 2px solid #e2e8f0;
+  transition: all 0.2s ease;
+}
+
+.loginCard :global(.form-control:focus) {
+  border-color: var(--fcx-sage-green);
+  box-shadow: 0 0 0 4px rgba(132, 177, 121, 0.15);
+}
+
+/* ... existing styles stay exactly as they are ... */
+
+.registerFooter {
+  text-align: center;
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(132, 177, 121, 0.1); /* Subtle divider */
+}
+
+.registerLink {
+  color: var(--fcx-sage-green);
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.registerLink:hover {
+  color: #5d815a; /* Slightly darker sage for hover state */
+  text-decoration: underline;
+}

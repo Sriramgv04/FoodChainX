@@ -1,0 +1,38 @@
+/* src/components/common/GlobalModal/GlobalModal.module.css */
+
+.modalWrapper :global(.modal-content) {
+  border: none;
+  border-radius: 16px;
+  box-shadow: 0 15px 50px rgba(0, 0, 0, 0.15);
+  overflow: hidden;
+}
+
+.header {
+  border-bottom: 1px solid #f1f3f5;
+  padding: 20px 24px;
+}
+
+.title {
+  font-weight: 700;
+  color: #263238;
+  font-size: 1.25rem;
+}
+
+.body {
+  padding: 24px;
+  background-color: #fff;
+}
+
+.footer {
+  border-top: 1px solid #f1f3f5;
+  padding: 16px 24px;
+  display: flex;
+  justify-content: flex-end;
+  background-color: #fafbfc;
+}
+
+/* Note: Use :global() if you need to override Bootstrap's internal classes 
+   while staying inside your module scope. */
+.modalWrapper :global(.btn-close:focus) {
+  box-shadow: none;
+}

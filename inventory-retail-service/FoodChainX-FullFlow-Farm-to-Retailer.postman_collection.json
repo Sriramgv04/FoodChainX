@@ -1,0 +1,438 @@
+{
+  "info": {
+    "name": "FoodChainX - Full Flow (Farm → Retailer → Sale)",
+    "description": "End-to-end supply chain test.\n\nRun folders in order 1 → 10. Each folder's requests in order.\n\nFlow:\n1. Register 5 users (Farmer, Regulator, Distributor, Retailer, Consumer)\n2. Capture their UUIDs\n3. Farmer registers a farm\n4. Regulator approves the farm (internal endpoint)\n5. Farmer creates 3 batches\n6. Regulator quality-checks main batch as PASSED\n7. Verify /api/logistics/batches/available returns it\n8. Distributor: register warehouse, create shipment, mark DELIVERED, record delivery\n9. Retailer: create inventory from delivered batch\n10. Consumer: buy from inventory; retailer checks sales & inventory status\n\nRequires:\n- api-gateway running on 8090\n- Eureka on 8761\n- iam/farm/logistics/inventory services up and registered\n- JWT secret synced between IAM and gateway\n\nAll IDs auto-populate into collection variables between requests.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gateway_url", "value": "http://localhost:8090" },
+    { "key": "token", "value": "" },
+    { "key": "farmer_id", "value": "" },
+    { "key": "regulator_id", "value": "" },
+    { "key": "distributor_id", "value": "" },
+    { "key": "retailer_id", "value": "" },
+    { "key": "consumer_id", "value": "" },
+    { "key": "farm_id", "value": "" },
+    { "key": "batch_id", "value": "" },
+    { "key": "warehouse_id", "value": "" },
+    { "key": "shipment_id", "value": "" },
+    { "key": "inventory_id", "value": "" },
+    { "key": "sale_id", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Register Users",
+      "item": [
+        {
+          "name": "1.1 Register Farmer",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Farmer\",\n  \"role\": \"FARMER\",\n  \"email\": \"farmer@test.com\",\n  \"phone\": \"9000000001\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "1.2 Register Regulator",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Regulator\",\n  \"role\": \"REGULATOR\",\n  \"email\": \"regulator@test.com\",\n  \"phone\": \"9000000002\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "1.3 Register Distributor",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Distributor\",\n  \"role\": \"DISTRIBUTOR\",\n  \"email\": \"distributor@test.com\",\n  \"phone\": \"9000000003\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "1.4 Register Retailer",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Retailer\",\n  \"role\": \"RETAILER\",\n  \"email\": \"retailer@test.com\",\n  \"phone\": \"9000000004\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "1.5 Register Consumer",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/register",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Test Consumer\",\n  \"role\": \"CONSUMER\",\n  \"email\": \"consumer@test.com\",\n  \"phone\": \"9000000005\",\n  \"password\": \"password123\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Capture User UUIDs (login as Regulator once, call internal lookups)",
+      "item": [
+        {
+          "name": "2.1 Login as Regulator",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('token', json.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"regulator@test.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "2.2 Get Farmer UUID",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.collectionVariables.set('farmer_id', pm.response.text().replace(/\\\"/g, ''));"] } }],
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/internal/users/id/farmer@test.com",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "2.3 Get Regulator UUID",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.collectionVariables.set('regulator_id', pm.response.text().replace(/\\\"/g, ''));"] } }],
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/internal/users/id/regulator@test.com",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "2.4 Get Distributor UUID",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.collectionVariables.set('distributor_id', pm.response.text().replace(/\\\"/g, ''));"] } }],
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/internal/users/id/distributor@test.com",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "2.5 Get Retailer UUID",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.collectionVariables.set('retailer_id', pm.response.text().replace(/\\\"/g, ''));"] } }],
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/internal/users/id/retailer@test.com",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "2.6 Get Consumer UUID",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.collectionVariables.set('consumer_id', pm.response.text().replace(/\\\"/g, ''));"] } }],
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/internal/users/id/consumer@test.com",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Farmer → Register Farm",
+      "item": [
+        {
+          "name": "3.1 Login as Farmer",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('token', json.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"farmer@test.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "3.2 Register Farm",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('farm_id', json.farmId);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/farm/register",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Green Valley Organic Farm\",\n  \"location\": \"Tamil Nadu, India\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Regulator → Approve Farm",
+      "item": [
+        {
+          "name": "4.1 Login as Regulator",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('token', json.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"regulator@test.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "4.2 Approve Farm (internal endpoint)",
+          "request": {
+            "method": "PUT",
+            "url": "{{gateway_url}}/api/farm/internal/{{farm_id}}/status?status=APPROVED",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Farmer → Create Batches",
+      "item": [
+        {
+          "name": "5.1 Login as Farmer",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('token', json.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"farmer@test.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "5.2 Create Batch - Organic Tomatoes (captured as batch_id)",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('batch_id', json.batchId);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/farm/production/add",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"farmId\": \"{{farm_id}}\",\n  \"cropType\": \"Organic Tomatoes\",\n  \"quantity\": 500,\n  \"harvestDate\": \"2026-04-15\"\n}" }
+          }
+        },
+        {
+          "name": "5.3 Create Batch - Basmati Rice",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/farm/production/add",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"farmId\": \"{{farm_id}}\",\n  \"cropType\": \"Basmati Rice\",\n  \"quantity\": 300,\n  \"harvestDate\": \"2026-04-14\"\n}" }
+          }
+        },
+        {
+          "name": "5.4 Create Batch - Fresh Spinach",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/farm/production/add",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"farmId\": \"{{farm_id}}\",\n  \"cropType\": \"Fresh Spinach\",\n  \"quantity\": 200,\n  \"harvestDate\": \"2026-04-13\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. Regulator → Quality Check (PASSED)",
+      "item": [
+        {
+          "name": "6.1 Login as Regulator",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('token', json.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"regulator@test.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "6.2 Inspect Batch → PASSED",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/farm/quality-checks/inspect",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"batchId\": \"{{batch_id}}\",\n  \"inspectorId\": \"{{regulator_id}}\",\n  \"findings\": \"Grade A. Organic certification verified. All parameters within range.\",\n  \"status\": \"PASSED\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "7. Verify → Available Batches",
+      "item": [
+        {
+          "name": "7.1 Get Available Batches (should include PASSED batch)",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/logistics/batches/available",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "8. Distributor → Warehouse, Shipment, Delivery",
+      "item": [
+        {
+          "name": "8.1 Login as Distributor",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('token', json.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"distributor@test.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "8.2 Register Warehouse",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('warehouse_id', json.warehouseId);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/logistics/warehouses",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"distributorId\": \"{{distributor_id}}\",\n  \"location\": \"Chennai Central Depot\",\n  \"capacity\": 10000,\n  \"status\": \"AVAILABLE\"\n}" }
+          }
+        },
+        {
+          "name": "8.3 List Warehouses (verify)",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/logistics/warehouses",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "8.4 Create Shipment for PASSED batch",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('shipment_id', json.shipmentId);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/logistics/shipments",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"batchId\": \"{{batch_id}}\",\n  \"distributorId\": \"{{distributor_id}}\",\n  \"departureDate\": \"2026-04-16\",\n  \"arrivalDate\": \"2026-04-17\"\n}" }
+          }
+        },
+        {
+          "name": "8.5 Update Shipment → DELIVERED",
+          "request": {
+            "method": "PUT",
+            "url": "{{gateway_url}}/api/logistics/shipments/{{shipment_id}}/status",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"DELIVERED\"\n}" }
+          }
+        },
+        {
+          "name": "8.6 Record Delivery to Retailer",
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/logistics/deliveries",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"shipmentId\": \"{{shipment_id}}\",\n  \"warehouseId\": \"{{warehouse_id}}\",\n  \"retailerId\": \"{{retailer_id}}\",\n  \"deliveryDate\": \"2026-04-17\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "9. Retailer → Add Inventory",
+      "item": [
+        {
+          "name": "9.1 Login as Retailer",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('token', json.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"retailer@test.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "9.2 Create Inventory (from delivered batch)",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('inventory_id', json.inventoryId);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/inventory",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"distributorId\": \"{{distributor_id}}\",\n  \"retailerId\": \"{{retailer_id}}\",\n  \"batchId\": \"{{batch_id}}\",\n  \"quantity\": 500\n}" }
+          }
+        },
+        {
+          "name": "9.3 Get Inventory by Retailer (verify)",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/inventory/retailer/{{retailer_id}}",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    },
+    {
+      "name": "10. Consumer → Buy (Sale) + Retailer verifies",
+      "item": [
+        {
+          "name": "10.1 Login as Retailer (sale is created on behalf of consumer)",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('token', json.accessToken);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/auth/login",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"retailer@test.com\",\n  \"password\": \"password123\"\n}" }
+          }
+        },
+        {
+          "name": "10.2 Create Sale (consumer buys 50 units)",
+          "event": [{ "listen": "test", "script": { "exec": ["var json = pm.response.json();", "pm.collectionVariables.set('sale_id', json.saleId);"] } }],
+          "request": {
+            "method": "POST",
+            "url": "{{gateway_url}}/api/sale",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"inventoryId\": \"{{inventory_id}}\",\n  \"consumerId\": \"{{consumer_id}}\",\n  \"quantity\": 50,\n  \"price\": 45.00\n}" }
+          }
+        },
+        {
+          "name": "10.3 Get Sales by Retailer",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/sale/retailer/{{retailer_id}}",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "10.4 Get Sales for Inventory Item",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/sale/inventory/{{inventory_id}}",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        },
+        {
+          "name": "10.5 Get Inventory by ID (check remaining quantity & status)",
+          "request": {
+            "method": "GET",
+            "url": "{{gateway_url}}/api/inventory/{{inventory_id}}",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }]
+          }
+        }
+      ]
+    }
+  ]
+}

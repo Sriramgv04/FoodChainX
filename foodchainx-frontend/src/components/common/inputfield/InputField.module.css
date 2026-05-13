@@ -1,0 +1,45 @@
+/* src/components/common/InputField/InputField.module.css */
+
+.group {
+  margin-bottom: 1.5rem;
+}
+
+.label {
+  font-weight: 600;
+  color: #37474f;
+  margin-bottom: 0.5rem;
+  display: block;
+  font-size: 0.9rem;
+}
+
+.input {
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 10px 15px;
+  transition: all 0.2s ease-in-out;
+  font-size: 0.95rem;
+}
+
+/* Custom Focus State - Sage Green Glow */
+.input:focus {
+  border-color: var(--fcx-sage-green);
+  box-shadow: 0 0 0 4px rgba(132, 177, 121, 0.15);
+  outline: none;
+}
+
+/* Error State */
+.inputError {
+  border-color: var(--fcx-status-red) !important;
+}
+
+.errorMessage {
+  color: var(--fcx-status-red);
+  font-size: 0.8rem;
+  margin-top: 0.4rem;
+  font-weight: 500;
+}
+
+.requiredStar {
+  color: var(--fcx-status-red);
+  margin-left: 2px;
+}
